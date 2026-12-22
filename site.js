@@ -28,3 +28,15 @@
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initNav); else initNav();
 })();
+
+// Keep the existing team link available even with JavaScript disabled.
+(() => {
+  const link = document.querySelector('a.floating-whatsapp[href^="https://wa.me/447480231362?"]');
+  if (!link) return;
+  const url = new URL(link.href);
+  if (url.searchParams.get('text')?.includes('Year ___')) {
+    url.searchParams.set('text', 'Hello Cumbria Tutoring, could I check tutor availability and prices?');
+    link.href = url.href;
+  }
+  link.textContent = 'Chat on WhatsApp';
+})();
